@@ -1,0 +1,37 @@
+create database Data_Warehouse_Facts41;
+go 
+use Data_Warehouse_Facts41;
+go
+create table DayDimension(
+day_number int ,
+day_date date,
+week_number int,
+month_number int,
+year_number int);
+create table ProductDimension(
+product_code int primary key,
+product_name varchar(20),
+product_description int,
+other_product_details int);
+create table Geographic_Dimension(
+geographic_area int primary key,
+geographic_area_name varchar(20),
+region varchar,
+country varchar,
+other_region_details varchar);
+create table CustomerDimension(
+customer_id int primary key,
+customer_name varchar(20),
+customer_address varchar(30),
+other_details varchar);
+create table DataWarehouseFacts(
+fact_id int primary key,
+customer_id int,
+day_number int,
+geographic_area int,
+product_code int,
+fact_name varchar,
+fact_description varchar,
+fact_amount int,
+fact_count int,
+other_fact_details varchar);
